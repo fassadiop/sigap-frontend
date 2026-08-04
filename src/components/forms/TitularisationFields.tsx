@@ -9,8 +9,6 @@ import {
   EchelonSelect,
 } from "@/components/selects";
 
-import { Input } from "@/components/ui";
-
 import type { EvenementFormData } from "@/schemas/evenement.schema";
 
 interface TitularisationFieldsProps {
@@ -27,9 +25,9 @@ export default function TitularisationFields({
           Corps
         </label>
         <CorpsSelect
-          value={form.watch("titularisation.corps")}
+          value={form.watch("titularisation.position_administrative")}
           onChange={(value) =>
-            form.setValue("titularisation.corps", value ?? 0)
+            form.setValue("titularisation.position_administrative", value ?? 0)
           }
         />
       </div>

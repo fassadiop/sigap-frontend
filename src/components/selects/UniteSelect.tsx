@@ -8,6 +8,7 @@ interface UniteSelectProps {
   id?: string;
   name?: string;
   value?: number | null;
+  structureId?: number | null;
   disabled?: boolean;
   onChange?: (value: number | null) => void;
 }
@@ -16,10 +17,17 @@ export default function UniteSelect({
   id = "unite",
   name = "unite",
   value,
+  structureId,
   disabled = false,
   onChange,
 }: UniteSelectProps) {
-  const { data, isLoading } = useUnites();
+  const { data, isLoading } = useUnites(
+    structureId
+      ? { structure: structureId,
+        page_size: 1000,
+       }
+      : undefined
+  );
 
   const options =
     data?.results.map((unite) => ({
@@ -34,7 +42,7 @@ export default function UniteSelect({
       value={value}
       options={options}
       placeholder="Sélectionner une unité"
-      disabled={disabled}
+      disabled={disabled || !structureId}
       isLoading={isLoading}
       onChange={onChange}
     />

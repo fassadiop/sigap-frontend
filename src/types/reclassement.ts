@@ -5,7 +5,6 @@ export interface ReclassementData {
   grade: number;
   classe: number;
   echelon: number;
-  motif?: string;
 }
 
 export interface ReclassementPayload extends EvenementPayload {

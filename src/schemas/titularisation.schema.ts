@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const TitularisationSchema = z.object({
-  corps: z.number().int().positive(),
+  position_administrative: z.number().int().positive(),
 
   grade: z.number().int().positive(),
 

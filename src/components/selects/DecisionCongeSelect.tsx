@@ -5,15 +5,21 @@ import BaseSelect from "./BaseSelect";
 import { useDecisionConges } from "@/features/conge/hooks/useDecisionConges";
 
 interface DecisionCongeSelectProps {
+  agentId: number;
   value: number | null;
   onChange: (value: number | null) => void;
 }
 
 export default function DecisionCongeSelect({
+  agentId,
   value,
   onChange,
 }: DecisionCongeSelectProps) {
-  const { data, isLoading } = useDecisionConges();
+  const { data, isLoading } = useDecisionConges(
+    agentId
+      ? { agent: agentId }
+      : undefined
+  );
 
   const options = useMemo(
     () =>

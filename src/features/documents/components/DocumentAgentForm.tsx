@@ -10,23 +10,23 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
 import {
-  documentSchema,
-  type DocumentFormValues,
+  DocumentAgentSchema,
+  type DocumentAgentFormValues,
 } from "@/features/documents/schemas/document.schema";
 
 interface DocumentFormProps {
   onSubmit: (
-    values: DocumentFormValues
+    values: DocumentAgentFormValues
   ) => Promise<void>;
 
-  defaultValues?: Partial<DocumentFormValues>;
+  defaultValues?: Partial<DocumentAgentFormValues>;
 
   isSubmitting?: boolean;
 
   submitLabel?: string;
 }
 
-export default function DocumentForm({
+export default function DocumentAgentForm({
   onSubmit,
   defaultValues,
   isSubmitting = false,
@@ -44,8 +44,8 @@ export default function DocumentForm({
     setValue,
     watch,
     formState: { errors },
-  } = useForm<DocumentFormValues>({
-    resolver: zodResolver(documentSchema),
+  } = useForm<DocumentAgentFormValues>({
+    resolver: zodResolver(DocumentAgentSchema),
 
     defaultValues: {
       numero_document: "",

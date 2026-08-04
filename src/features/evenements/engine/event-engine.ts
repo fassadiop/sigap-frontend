@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import "../events"; // Bootstrap : enregistre tous les événements
+
 import { eventRegistry } from "../registry/event.registry";
 
 export class EventEngine {

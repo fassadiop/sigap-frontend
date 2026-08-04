@@ -52,6 +52,11 @@ export const agentSchema = z.object({
     .min(1, "La date de recrutement est obligatoire."),
 
   nom_jeune_fille: z.string().optional(),
+
+  photo: z
+    .instanceof(File)
+    .optional()
+    .or(z.null()),
 });
 
 export type AgentFormValues =

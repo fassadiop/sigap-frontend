@@ -21,19 +21,19 @@ export default function DashboardAlerts({
     ...alertes.interims.map((alerte) => ({
       id: `interim-${alerte.id}`,
       type: "Intérim",
-      agent: alerte.agent,
-      detail: alerte.poste,
+      agent: `${alerte.agent.prenom} ${alerte.agent.nom}`,
+      detail: alerte.poste.libelle,
       dateFin: alerte.date_fin,
     })),
 
     ...alertes.mises_disposition.map((alerte) => ({
       id: `mise-disposition-${alerte.id}`,
       type: "Mise à disposition",
-      agent: alerte.agent,
+      agent: `${alerte.agent.prenom} ${alerte.agent.nom}`,
       detail:
         alerte.organisme_accueil ||
-        alerte.unite ||
-        alerte.structure ||
+        alerte.unite?.libelle ||
+        alerte.structure?.libelle ||
         "Organisme non renseigné",
       dateFin: alerte.date_fin,
     })),
@@ -41,7 +41,7 @@ export default function DashboardAlerts({
     ...alertes.disponibilites.map((alerte) => ({
       id: `disponibilite-${alerte.id}`,
       type: "Disponibilité",
-      agent: alerte.agent,
+      agent: `${alerte.agent.prenom} ${alerte.agent.nom}`,
       detail: alerte.motif,
       dateFin: alerte.date_fin,
     })),
@@ -49,19 +49,19 @@ export default function DashboardAlerts({
     ...alertes.conges.map((alerte) => ({
       id: `conge-${alerte.id}`,
       type: "Congé",
-      agent: alerte.agent,
-      detail: alerte.decision_conge,
+      agent: `${alerte.agent.prenom} ${alerte.agent.nom}`,
+      detail: alerte.decision_conge.type_conge.libelle,
       dateFin: alerte.date_reprise,
     })),
 
     ...alertes.detachements.map((alerte) => ({
       id: `detachement-${alerte.id}`,
       type: "Détachement",
-      agent: alerte.agent,
+      agent: `${alerte.agent.prenom} ${alerte.agent.nom}`,
       detail:
         alerte.organisme_accueil ||
-        alerte.unite ||
-        alerte.structure ||
+        alerte.unite?.libelle ||
+        alerte.structure?.libelle ||
         "Organisme non renseigné",
       dateFin: alerte.date_fin,
     })),

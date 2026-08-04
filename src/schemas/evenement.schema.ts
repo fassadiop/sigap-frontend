@@ -15,6 +15,8 @@ import { ReintegrationSchema } from "./reintegration.schema";
 import { FormationSchema } from "./formation.schema";
 import { MissionSchema } from "./mission.schema";
 import { CongeSchema } from "./conge.schema";
+import { CongeMaladieSchema } from "./conge-maladie.schema";
+import { CongeMaterniteSchema } from "./conge-maternite.schema";
 import { AbsenceSchema } from "./absence.schema";
 import { SanctionSchema } from "./sanction.schema";
 import { DecorationSchema } from "./decoration.schema";
@@ -22,6 +24,10 @@ import { DemissionSchema } from "./demission.schema";
 import { RetraiteSchema } from "./retraite.schema";
 import { RadiationSchema } from "./radiation.schema";
 import { DecisionCongeSchema } from "./decision-conge.schema";
+import { InaptitudeMedicaleSchema } from "./inaptitude-medicale.schema";
+import { RestrictionMedicaleSchema } from "./restriction-medicale";
+import { RepriseServiceSchema } from "./reprise-service.schema";
+import { AccidentTravailSchema } from "./accident-travail.schema";
 
 export const evenementSchema = z.object({
   // ============================
@@ -35,10 +41,6 @@ export const evenementSchema = z.object({
   type_evenement: z
     .number()
     .gt(0, "Le type d'événement est obligatoire."),
-
-  statut: z
-    .number()
-    .gt(0, "Le statut est obligatoire."),
 
   position_administrative: z
   .number()
@@ -67,6 +69,14 @@ export const evenementSchema = z.object({
   // ============================
 
   recrutement: RecrutementSchema.optional(),
+
+  restriction_medicale: RestrictionMedicaleSchema.optional(),
+
+  inaptitude_medicale: InaptitudeMedicaleSchema.optional(),
+
+  accident_travail: AccidentTravailSchema.optional(),
+
+  reprise_service: RepriseServiceSchema.optional(),
 
   titularisation: TitularisationSchema.optional(),
 
@@ -97,6 +107,10 @@ export const evenementSchema = z.object({
   decision_conge: DecisionCongeSchema.optional(),
 
   conge: CongeSchema.optional(),
+
+  conge_maladie: CongeMaladieSchema.optional(),
+  
+  conge_maternite: CongeMaterniteSchema.optional(),
 
   absence: AbsenceSchema.optional(),
 

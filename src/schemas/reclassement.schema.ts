@@ -8,8 +8,6 @@ export const ReclassementSchema = z.object({
   classe: z.number().int().positive(),
 
   echelon: z.number().int().positive(),
-
-  motif: z.string().optional(),
 });
 
 export type ReclassementFormData = z.infer<typeof ReclassementSchema>;

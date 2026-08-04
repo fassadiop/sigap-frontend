@@ -15,8 +15,6 @@ interface RecentEventsProps {
 export default function RecentEvents({
   evenements,
 }: RecentEventsProps) {
-
-  console.log("RecentEvents", evenements);
   return (
     <Card className="p-6">
       <div className="mb-6 flex items-start justify-between">
@@ -51,11 +49,11 @@ export default function RecentEvents({
             >
               <div className="min-w-0">
                 <p className="font-medium">
-                  {evenement.agent}
+                  {`${evenement.agent.prenom} ${evenement.agent.nom}`}
                 </p>
 
                 <p className="text-sm text-muted-foreground">
-                  {evenement.type_evenement}
+                  {evenement.type_evenement.libelle}
                 </p>
               </div>
 
@@ -71,11 +69,11 @@ export default function RecentEvents({
                       "bg-yellow-100 text-yellow-700",
                     evenement.statut?.code === "VALIDE" &&
                       "bg-green-100 text-green-700",
-                    evenement.statut?.code === "REJETEE" &&
+                    evenement.statut?.code === "REJETE" &&
                       "bg-red-100 text-red-700"
                   )}
                 >
-                  {evenement.statut?.libelle ?? "-"}
+                  {evenement.statut.libelle}
                 </span>
 
                 <Button

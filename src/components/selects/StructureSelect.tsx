@@ -8,6 +8,7 @@ interface StructureSelectProps {
   id?: string;
   name?: string;
   value?: number | null;
+  parentId?: number | null;
   disabled?: boolean;
   onChange?: (value: number | null) => void;
 }
@@ -16,10 +17,15 @@ export default function StructureSelect({
   id = "structure",
   name = "structure",
   value,
+  parentId = null,
   disabled = false,
   onChange,
 }: StructureSelectProps) {
-  const { data, isLoading } = useStructures();
+  const { data, isLoading } = useStructures(
+    parentId !== null
+      ? { parent: parentId }
+      : undefined
+  );
 
   const options =
     data?.results.map((structure) => ({

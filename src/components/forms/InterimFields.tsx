@@ -2,11 +2,15 @@
 
 import { UseFormReturn } from "react-hook-form";
 
-import { PosteSelect } from "@/components/selects";
-
-import { Input } from "@/components/ui";
-
 import type { EvenementFormData } from "@/schemas/evenement.schema";
+
+import { useState } from "react";
+
+import {
+    StructureSelect,
+    UniteSelect,
+    PosteSelect,
+} from "@/components/selects";
 
 interface InterimFieldsProps {
   form: UseFormReturn<EvenementFormData>;
@@ -15,46 +19,63 @@ interface InterimFieldsProps {
 export default function InterimFields({
   form,
 }: InterimFieldsProps) {
+  
+  const [structureId, setStructureId] = useState<number | null>(null);
+  const [uniteId, setUniteId] = useState<number | null>(null);
+
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6">
       <div>
         <label className="mb-2 block text-sm font-medium">
           Poste
         </label>
-        <PosteSelect
-          value={form.watch("interim.poste")}
-          onChange={(value) =>
-            form.setValue("interim.poste", value ?? 0)
-          }
-        />
-      </div>
 
-      <div>
-        <label
-          htmlFor="date_debut"
-          className="mb-2 block text-sm font-medium"
-        >
-          Date de début
-        </label>
-        <Input
-          id="date_debut"
-          type="date"
-          {...form.register("interim.date_debut")}
-        />
-      </div>
+        <div>
+          <label className="mb-2 block text-sm font-medium">
+              Structure
+          </label>
 
-      <div>
-        <label
-          htmlFor="date_fin"
-          className="mb-2 block text-sm font-medium"
-        >
-          Date de fin
-        </label>
-        <Input
-          id="date_fin"
-          type="date"
-          {...form.register("interim.date_fin")}
-        />
+          <StructureSelect
+              value={structureId}
+              onChange={(value) => {
+                  setStructureId(value);
+
+                  // on vide les dépendances
+                  setUniteId(null);
+                  form.setValue("interim.poste", 0);
+              }}
+          />
+        </div>
+
+        <div>
+          <label className="mb-2 block text-sm font-medium">
+              Unité
+          </label>
+
+          <UniteSelect
+              structureId={structureId}
+              value={uniteId}
+              onChange={(value) => {
+                  setUniteId(value);
+
+                  form.setValue("interim.poste", 0);
+              }}
+          />
+        </div>
+
+        <div>
+          <label className="mb-2 block text-sm font-medium">
+              Poste
+          </label>
+
+          <PosteSelect
+              uniteId={uniteId}
+              value={form.watch("interim.poste")}
+              onChange={(value) =>
+                  form.setValue("interim.poste", value ?? 0)
+              }
+          />
+        </div>
       </div>
     </div>
   );

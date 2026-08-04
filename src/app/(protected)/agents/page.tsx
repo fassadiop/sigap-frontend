@@ -113,7 +113,7 @@ export default function AgentsPage() {
           <Pagination
             page={page}
             total={data.count}
-            pageSize={10}
+            pageSize={30}
             onPageChange={setPage}
           />
         </div>

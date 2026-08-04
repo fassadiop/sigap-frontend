@@ -24,7 +24,7 @@ export default function LoginPage() {
             <div>
 
               <Image
-                src="/images/logo-sgcp.png"
+                src="/images/sigap_logo1.png"
                 alt="SGCP"
                 width={520}
                 height={180}
@@ -35,7 +35,7 @@ export default function LoginPage() {
               <div className="mt-10 h-px bg-white/20" />
 
               <p className="mt-10 text-lg leading-8 text-slate-100">
-                Plateforme numérique de gestion intégrale de la carrière des
+                Plateforme intégrée de gestion des
                 agents de l'administration.
               </p>
 

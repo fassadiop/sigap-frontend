@@ -2,7 +2,7 @@
 import type { EventDefinition } from "../types/event-definition";
 
 import AbsenceFields from "@/components/forms/AbsenceFields";
-import { absenceSchema } from "@/schemas/absence.schema";
+import { AbsenceSchema } from "@/schemas/absence.schema";
 
 export const absenceEvent: EventDefinition = createEvent({
     code: "ABSENCE",
@@ -11,7 +11,7 @@ export const absenceEvent: EventDefinition = createEvent({
 
     renderer: AbsenceFields,
 
-    schema: absenceSchema,
+    schema: AbsenceSchema,
 
     endpoint: "/rh/absences/",
 

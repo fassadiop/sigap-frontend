@@ -13,6 +13,12 @@ export const ROUTES = {
 
   ORGANISATION: "/organisation",
 
+  STRUCTURES: "/organisation/structures",
+
+  UNITES: "/organisation/unites",
+
+  POSTES: "/organisation/postes",
+
   REFERENTIELS: "/referentiels",
 
   CONGES: "/conges",
@@ -21,7 +27,9 @@ export const ROUTES = {
 
   DOCUMENTS: "/documents",
 
-  UTILISATEURS: "/utilisateurs",
+  UTILISATEURS: "/administration/utilisateurs",
+
+  GROUPES: "/administration/groupes",
 
   AUDIT: "/audit",
 

@@ -1,5 +1,3 @@
-// src/components/forms/EvenementForm.tsx
-
 "use client";
 
 import { ReactNode } from "react";
@@ -9,9 +7,18 @@ import {
   UseFormReturn,
 } from "react-hook-form";
 
+import {
+  ClipboardList,
+  FileText,
+  Settings,
+} from "lucide-react";
+
+import FormSection from "./FormSection";
+
 interface EvenementFormProps<T extends FieldValues> {
   form: UseFormReturn<T>;
   onSubmit: SubmitHandler<T>;
+
   isSubmitting?: boolean;
   onCancel?: () => void;
 
@@ -21,9 +28,12 @@ interface EvenementFormProps<T extends FieldValues> {
   children: ReactNode;
 }
 
-export default function EvenementForm<T extends FieldValues>({
+export default function EvenementForm<
+  T extends FieldValues
+>({
   form,
   onSubmit,
+
   isSubmitting = false,
   onCancel,
 
@@ -32,74 +42,65 @@ export default function EvenementForm<T extends FieldValues>({
 
   children,
 }: EvenementFormProps<T>) {
+  console.log("isSubmitting =", isSubmitting);
   return (
     <form
-    onSubmit={form.handleSubmit(
+      onSubmit={form.handleSubmit(
         onSubmit,
         (errors) => {
-            console.log("ERREURS :", errors);
+          console.log(errors);
         }
-    )}
-    className="space-y-6"
->
-      {/* =============================================================== */}
+      )}
+      className="space-y-8"
+    >
+      {/* ========================================================= */}
       {/* Informations générales */}
-      {/* =============================================================== */}
+      {/* ========================================================= */}
 
-      <section className="rounded-lg border bg-card shadow-sm">
-        <div className="border-b px-6 py-4">
-          <h2 className="text-lg font-semibold">
-            Informations générales
-          </h2>
-        </div>
+      <FormSection
+        title="Informations générales"
+        description="Renseignez les informations communes à l'événement."
+        icon={ClipboardList}
+        columns={0}
+      >
+        {informationsGenerales}
+      </FormSection>
 
-        <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
-          {informationsGenerales}
-        </div>
-      </section>
-
-      {/* =============================================================== */}
+      {/* ========================================================= */}
       {/* Acte administratif */}
-      {/* =============================================================== */}
+      {/* ========================================================= */}
 
-      <section className="rounded-lg border bg-card shadow-sm">
-        <div className="border-b px-6 py-4">
-          <h2 className="text-lg font-semibold">
-            Acte administratif
-          </h2>
-        </div>
+      <FormSection
+        title="Acte administratif"
+        description="Référencez l'acte administratif associé."
+        icon={FileText}
+      >
+        {acteAdministratif}
+      </FormSection>
 
-        <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
-          {acteAdministratif}
-        </div>
-      </section>
-
-      {/* =============================================================== */}
+      {/* ========================================================= */}
       {/* Informations spécifiques */}
-      {/* =============================================================== */}
+      {/* ========================================================= */}
 
-      <section className="rounded-lg border bg-card shadow-sm">
-        <div className="border-b px-6 py-4">
-          <h2 className="text-lg font-semibold">
-            Informations spécifiques
-          </h2>
-        </div>
+      <FormSection
+        title="Informations spécifiques"
+        description="Complétez les informations propres au type d'événement."
+        icon={Settings}
+        columns={1}
+      >
+        {children}
+      </FormSection>
 
-        <div className="p-6">
-          {children}
-        </div>
-      </section>
-
-      {/* =============================================================== */}
+      {/* ========================================================= */}
       {/* Actions */}
-      {/* =============================================================== */}
+      {/* ========================================================= */}
 
-      <div className="flex justify-end gap-3">
+      <div className="sticky bottom-0 z-10 flex justify-end gap-3 rounded-xl border bg-background/95 p-4 backdrop-blur">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border px-4 py-2 text-sm font-medium transition hover:bg-muted"
+            className="rounded-lg border px-5 py-2.5 text-sm font-medium transition hover:bg-muted"
           >
             Annuler
           </button>
@@ -108,9 +109,11 @@ export default function EvenementForm<T extends FieldValues>({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition disabled:opacity-50"
+          className="rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isSubmitting ? "Enregistrement..." : "Enregistrer"}
+          {isSubmitting
+            ? "Enregistrement..."
+            : "Enregistrer"}
         </button>
       </div>
     </form>

@@ -2,7 +2,7 @@ import type { EvenementPayload } from "./evenement";
 
 export interface NominationData {
   structure: number;
-  unite_organisationnelle: number;
+  unite: number;
   poste: number;
 }
 

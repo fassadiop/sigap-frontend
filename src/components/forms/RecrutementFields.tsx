@@ -8,8 +8,6 @@ import {
   ClasseSelect,
   EchelonSelect,
   StructureSelect,
-  UniteSelect,
-  PosteSelect,
 } from "@/components/selects";
 
 import { Input } from "@/components/ui";
@@ -32,7 +30,10 @@ export default function RecrutementFields({
         <CorpsSelect
           value={form.watch("recrutement.corps")}
           onChange={(value) =>
-            form.setValue("recrutement.corps", value ?? 0)
+            form.setValue("recrutement.corps", value!, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
           }
         />
       </div>
@@ -44,7 +45,10 @@ export default function RecrutementFields({
         <GradeSelect
           value={form.watch("recrutement.grade")}
           onChange={(value) =>
-            form.setValue("recrutement.grade", value ?? 0)
+            form.setValue("recrutement.grade", value!, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
           }
         />
       </div>
@@ -56,7 +60,10 @@ export default function RecrutementFields({
         <ClasseSelect
           value={form.watch("recrutement.classe")}
           onChange={(value) =>
-            form.setValue("recrutement.classe", value ?? 0)
+            form.setValue("recrutement.classe", value!, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
           }
         />
       </div>
@@ -68,7 +75,10 @@ export default function RecrutementFields({
         <EchelonSelect
           value={form.watch("recrutement.echelon")}
           onChange={(value) =>
-            form.setValue("recrutement.echelon", value ?? 0)
+            form.setValue("recrutement.echelon", value!, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
           }
         />
       </div>
@@ -80,49 +90,26 @@ export default function RecrutementFields({
         <StructureSelect
           value={form.watch("recrutement.structure")}
           onChange={(value) =>
-            form.setValue("recrutement.structure", value ?? 0)
-          }
-        />
-      </div>
-
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Unité organisationnelle
-        </label>
-        <UniteSelect
-          value={form.watch("recrutement.unite_organisationnelle")}
-          onChange={(value) =>
-            form.setValue(
-              "recrutement.unite_organisationnelle",
-              value ?? 0
-            )
-          }
-        />
-      </div>
-
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Poste
-        </label>
-        <PosteSelect
-          value={form.watch("recrutement.poste")}
-          onChange={(value) =>
-            form.setValue("recrutement.poste", value ?? 0)
+            form.setValue("recrutement.structure", value!, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
           }
         />
       </div>
 
       <div>
         <label
-          htmlFor="type_recrutement"
+          htmlFor="date_recrutement"
           className="mb-2 block text-sm font-medium"
         >
-          Type de recrutement
+          Date de recrutement
         </label>
 
         <Input
-          id="type_recrutement"
-          {...form.register("recrutement.type_recrutement")}
+          id="date_recrutement"
+          type="date"
+          {...form.register("recrutement.date_recrutement")}
         />
       </div>
     </div>

@@ -2,6 +2,8 @@
 
 import { UseFormReturn } from "react-hook-form";
 
+import FormField from "@/components/forms/FormField";
+
 import {
   CorpsSelect,
   GradeSelect,
@@ -20,53 +22,41 @@ export default function ReclassementFields({
 }: ReclassementFieldsProps) {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Corps
-        </label>
+      <FormField label="Corps">
         <CorpsSelect
           value={form.watch("reclassement.corps")}
           onChange={(value) =>
             form.setValue("reclassement.corps", value ?? 0)
           }
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Grade
-        </label>
+      <FormField label="Grade">
         <GradeSelect
           value={form.watch("reclassement.grade")}
           onChange={(value) =>
             form.setValue("reclassement.grade", value ?? 0)
           }
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Classe
-        </label>
+      <FormField label="Classe">
         <ClasseSelect
           value={form.watch("reclassement.classe")}
           onChange={(value) =>
             form.setValue("reclassement.classe", value ?? 0)
           }
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Échelon
-        </label>
+      <FormField label="Échelon">
         <EchelonSelect
           value={form.watch("reclassement.echelon")}
           onChange={(value) =>
             form.setValue("reclassement.echelon", value ?? 0)
           }
         />
-      </div>
+      </FormField>
     </div>
   );
 }

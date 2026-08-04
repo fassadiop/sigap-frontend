@@ -35,12 +35,22 @@ interface PaginatedResponse<T> {
 }
 
 class DecisionCongeService {
-  async list(): Promise<DecisionConge[]> {
-    const { data } = await api.get<PaginatedResponse<DecisionConge>>(
-      "/rh/conges/decisions/"
-    );
+  async list(
+    params?: Record<string, unknown>,
+  ): Promise<DecisionConge[]> {
+
+    const { data } =
+      await api.get<
+        PaginatedResponse<DecisionConge>
+      >(
+        "/rh/conges/decisions/",
+        {
+          params,
+        },
+      );
 
     return data.results;
+
   }
 }
 

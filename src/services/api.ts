@@ -4,8 +4,8 @@ import { APP_CONFIG } from "@/config/app";
 export const api = axios.create({
   baseURL: APP_CONFIG.apiUrl,
   headers: {
-    "Content-Type": "application/json",
     Accept: "application/json",
+    "Content-Type": "application/json",
   },
   timeout: 30000,
 });
@@ -18,6 +18,14 @@ api.interceptors.request.use((config) => {
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  // IMPORTANT :
+  // Si la requête envoie un FormData, on laisse
+  // le navigateur définir automatiquement
+  // multipart/form-data avec son boundary.
+  if (config.data instanceof FormData) {
+    delete config.headers["Content-Type"];
   }
 
   return config;

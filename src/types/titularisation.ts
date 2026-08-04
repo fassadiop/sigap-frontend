@@ -1,7 +1,7 @@
 import type { EvenementPayload } from "./evenement";
 
 export interface TitularisationData {
-  corps: number;
+  position_administrative: number;
   grade: number;
   classe: number;
   echelon: number;

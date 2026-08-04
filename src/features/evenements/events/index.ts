@@ -17,15 +17,25 @@ import { disponibiliteEvent } from "./disponibilite.event";
 import { missionEvent } from "./mission.event";
 import { decisioncongeEvent } from "./decision-conge.event";
 import { congeEvent } from "./conge.event";
+import { congeMaladieEvent } from "./conge-maladie.event";
+import { congeMaterniteEvent } from "./conge-maternite.event";
 import { absenceEvent } from "./absence.event";
 import { sanctionEvent } from "./sanction.event";
 import { decorationEvent } from "./decoration.event";
 import { demissionEvent } from "./demission.event";
 import { retraiteEvent } from "./retraite.event";
 import { radiationEvent } from "./radiation.event";
+import { inaptitudeMedicaleEvent } from "./inaptitude-medicale.event";
+import { restrictionMedicaleEvent } from "./restriction-medicale.event";
+import { repriseServiceEvent } from "./reprise-service.event";
+import { accidentTravailEvent } from "./accident-travail.event";
 
 [
   recrutementEvent,
+  inaptitudeMedicaleEvent,
+  accidentTravailEvent,
+  restrictionMedicaleEvent,
+  repriseServiceEvent,
   titularisationEvent,
   reclassementEvent,
   nominationEvent,
@@ -40,6 +50,8 @@ import { radiationEvent } from "./radiation.event";
   missionEvent,
   decisioncongeEvent,
   congeEvent,
+  congeMaladieEvent,
+  congeMaterniteEvent,
   absenceEvent,
   sanctionEvent,
   decorationEvent,

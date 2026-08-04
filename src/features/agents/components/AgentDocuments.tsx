@@ -1,10 +1,9 @@
+// src/features/agents/components/AgentDocuments.tsx
+
 "use client";
 
 import {
   AlertTriangle,
-  CheckCircle2,
-  ExternalLink,
-  FileText,
   FolderOpen,
   ShieldCheck,
 } from "lucide-react";
@@ -15,6 +14,7 @@ import { useAgentDocuments } from "@/features/agents/hooks/useAgentDocuments";
 import DocumentDialog from "./DocumentDialog";
 import type { DocumentPersonnelAgent } from "@/services/agent.service";
 import type { DocumentAdministratifAgent } from "@/services/agent.service";
+import DocumentCard from "@/components/documents/DocumentCard";
 
 interface AgentDocumentsProps {
   agentId: number;
@@ -211,93 +211,13 @@ export default function AgentDocuments({
         ) : (
           <div className="divide-y">
             {data.documents_personnels.map((document: DocumentPersonnelAgent) => (
-              <div
+              <DocumentCard
                 key={document.id}
-                className="flex flex-col justify-between gap-4 py-5 first:pt-0 last:pb-0 md:flex-row md:items-start"
-              >
-                <div className="flex min-w-0 gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                    <FileText className="h-5 w-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-semibold">
-                        {document.type_document.libelle}
-                      </h4>
-
-                      {document.est_verifie && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          Vérifié
-                        </span>
-                      )}
-
-                      {!document.est_verifie && (
-                        <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
-                          À vérifier
-                        </span>
-                      )}
-
-                      {document.est_expire && (
-                        <span className="rounded-full border px-2.5 py-1 text-xs font-medium">
-                          Expiré
-                        </span>
-                      )}
-
-                      {document.expire_bientot && (
-                        <span className="rounded-full border px-2.5 py-1 text-xs font-medium">
-                          Expire bientôt
-                        </span>
-                      )}
-                    </div>
-
-                    {document.numero_document && (
-                      <p className="mt-2 text-sm">
-                        N° {document.numero_document}
-                      </p>
-                    )}
-
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                      {document.date_document && (
-                        <span>
-                          Date : {document.date_document}
-                        </span>
-                      )}
-
-                      {document.date_expiration && (
-                        <span>
-                          Expiration : {document.date_expiration}
-                        </span>
-                      )}
-
-                      <span>
-                        {document.extension.toUpperCase()}
-                        {" · "}
-                        {formatFileSize(document.taille)}
-                      </span>
-                    </div>
-
-                    {document.description && (
-                      <p className="mt-3 text-sm text-muted-foreground">
-                        {document.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {document.fichier && (
-                  <a
-                    href={document.fichier}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary hover:underline"
-                  >
-                    Ouvrir
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
+                doc={document}
+                showVerification
+                showExpiration
+                showActions
+              />
             ))}
           </div>
         )}
@@ -324,75 +244,13 @@ export default function AgentDocuments({
         ) : (
           <div className="divide-y">
             {data.documents_administratifs.map((document: DocumentAdministratifAgent) => (
-              <div
+              <DocumentCard
                 key={document.id}
-                className="flex flex-col justify-between gap-4 py-5 first:pt-0 last:pb-0 md:flex-row md:items-start"
-              >
-                <div className="flex min-w-0 gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                    <FileText className="h-5 w-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <h4 className="font-semibold">
-                      {document.type_document.libelle}
-                    </h4>
-
-                    {document.numero_document && (
-                      <p className="mt-2 text-sm">
-                        N° {document.numero_document}
-                      </p>
-                    )}
-
-                    <div className="mt-2 space-y-1 text-xs text-muted-foreground">
-                      <p>
-                        Date du document : {document.date_document}
-                      </p>
-
-                      <p>
-                        Structure émettrice :{" "}
-                        {document.structure_emettrice.nom}
-                      </p>
-
-                      {document.signataire && (
-                        <p>
-                          Signataire : {document.signataire}
-                        </p>
-                      )}
-
-                      <p>
-                        Événement associé : #{document.evenement.id}
-                        {" · "}
-                        effet au {document.evenement.date_effet}
-                      </p>
-
-                      <p>
-                        {document.extension.toUpperCase()}
-                        {" · "}
-                        {formatFileSize(document.taille)}
-                      </p>
-                    </div>
-
-                    {document.description && (
-                      <p className="mt-3 text-sm text-muted-foreground">
-                        {document.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {document.fichier && (
-                  <a
-                    href={document.fichier}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary hover:underline"
-                  >
-                    Ouvrir
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
+                doc={document}
+                showStructure
+                showEvenement
+                showActions
+              />
             ))}
           </div>
         )}

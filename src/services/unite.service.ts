@@ -9,7 +9,7 @@ import type {
 
 class UniteService {
   private readonly endpoint =
-    "/rh/organisation/unites/";
+    "/rh/organisation/unites-organisationnelles/";
 
   async getUnites(params?: Record<string, unknown>) {
     const response = await api.get<

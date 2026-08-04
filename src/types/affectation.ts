@@ -1,8 +1,16 @@
 import type { EvenementPayload } from "./evenement";
 
+/**
+ * Données spécifiques à une affectation.
+ *
+ * Règles métier :
+ * - Structure : obligatoire.
+ * - Unité : facultative.
+ * - Poste : facultatif.
+ */
 export interface AffectationData {
   structure: number;
-  unite_organisationnelle: number;
+  unite?: number;
   poste?: number;
 }
 

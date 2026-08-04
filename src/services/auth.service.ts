@@ -1,23 +1,63 @@
-import { api } from "./api";
-import type { AuthUser } from "@/store/auth.store";
+/*
+==========================================================
+SGCP - Système de Gestion de Carrière du Personnel
 
-export interface LoginPayload {
-  username: string;
-  password: string;
-}
+Fichier :
+    src/services/auth.service.ts
+
+Description :
+    Service d'authentification.
+
+Auteur : SGCP
+Version : 1.0
+==========================================================
+*/
+
+import { api } from "./api";
+
+import type {
+    CurrentUser,
+    LoginRequest,
+    LoginResponse,
+} from "@/types/auth";
 
 export const AuthService = {
-  login(payload: LoginPayload) {
-    return api.post("/auth/login/", payload);
-  },
 
-  refresh(refresh: string) {
-    return api.post("/auth/token/refresh/", {
-      refresh,
-    });
-  },
+    login(
+        payload: LoginRequest,
+    ) {
+        return api.post<LoginResponse>(
+            "/auth/login/",
+            payload,
+        );
+    },
 
-  me() {
-    return api.get<AuthUser>("/auth/me/");
-  },
+    refresh(
+        refresh: string,
+    ) {
+        return api.post<LoginResponse>(
+            "/auth/token/refresh/",
+            {
+                refresh,
+            },
+        );
+    },
+
+    logout(
+        refresh: string,
+    ) {
+        return api.post(
+            "/auth/logout/",
+            {
+                refresh,
+            },
+        );
+    },
+
+    me() {
+        return api.get<CurrentUser>(
+            "/auth/me/",
+        );
+    },
+
 };

@@ -10,9 +10,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import DocumentForm from "@/features/documents/components/DocumentForm";
+import DocumentAgentForm from "@/features/documents/components/DocumentAgentForm";
 import { useCreateDocument } from "@/features/documents/hooks/useCreateDocument";
-import type { DocumentFormValues } from "@/features/documents/schemas/document.schema";
+import type { DocumentAgentFormValues } from "@/features/documents/schemas/document.schema";
 
 interface DocumentDialogProps {
   agentId: number;
@@ -34,7 +34,7 @@ export default function DocumentDialog({
     [createDocument.isPending]
   );
 
-  async function handleSubmit(values: DocumentFormValues) {
+  async function handleSubmit(values: DocumentAgentFormValues) {
   await createDocument.mutateAsync({
     agent: agentId,
     type_document: values.type_document,
@@ -65,7 +65,7 @@ export default function DocumentDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <DocumentForm
+        <DocumentAgentForm
           onSubmit={handleSubmit}
           isSubmitting={isSubmitting}
           submitLabel="Enregistrer le document"

@@ -79,18 +79,19 @@ export default function CongeFields({
         </label>
 
         <DecisionCongeSelect
+          agentId={form.watch("agent")}
           value={form.watch("conge.decision_conge") ?? null}
           onChange={(value) =>
-            form.setValue(
-              "conge.decision_conge",
-              value ?? 0,
-              {
-                shouldDirty: true,
-                shouldValidate: true,
-              }
-            )
+              form.setValue(
+                  "conge.decision_conge",
+                  value ?? 0,
+                  {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                  }
+              )
           }
-        />
+      />
       </div>
     </div>
   );

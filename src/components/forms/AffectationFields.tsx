@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import { UseFormReturn } from "react-hook-form";
+
+import FormField from "@/components/forms/FormField";
 
 import {
   StructureSelect,
@@ -17,46 +20,78 @@ interface AffectationFieldsProps {
 export default function AffectationFields({
   form,
 }: AffectationFieldsProps) {
+  const structureId = form.watch(
+    "affectation.structure"
+  );
+
+  const uniteId = form.watch(
+    "affectation.unite"
+  );
+
+  const posteId = form.watch(
+    "affectation.poste"
+  );
+
+  useEffect(() => {
+    form.setValue(
+      "affectation.unite",
+      undefined
+    );
+
+    form.setValue(
+      "affectation.poste",
+      undefined
+    );
+  }, [structureId, form]);
+
+  useEffect(() => {
+    form.setValue(
+      "affectation.poste",
+      undefined
+    );
+  }, [uniteId, form]);
+
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Structure
-        </label>
+      <FormField label="Structure">
         <StructureSelect
-          value={form.watch("affectation.structure")}
-          onChange={(value) =>
-            form.setValue("affectation.structure", value ?? 0)
-          }
-        />
-      </div>
-
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Unité organisationnelle
-        </label>
-        <UniteSelect
-          value={form.watch("affectation.unite_organisationnelle")}
+          value={structureId}
           onChange={(value) =>
             form.setValue(
-              "affectation.unite_organisationnelle",
-              value ?? 0
+              "affectation.structure",
+              value ?? undefined
             )
           }
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium">
-          Poste
-        </label>
-        <PosteSelect
-          value={form.watch("affectation.poste")}
+      <FormField label="Unité organisationnelle">
+        <UniteSelect
+          structureId={
+            structureId ?? null
+          }
+          value={uniteId}
           onChange={(value) =>
-            form.setValue("affectation.poste", value ?? 0)
+            form.setValue(
+              "affectation.unite",
+              value ?? undefined
+            )
           }
         />
-      </div>
+      </FormField>
+
+      <FormField label="Poste">
+        <PosteSelect
+          uniteId={uniteId ?? null}
+          value={posteId}
+          onChange={(value) =>
+            form.setValue(
+              "affectation.poste",
+              value ?? undefined
+            )
+          }
+        />
+      </FormField>
     </div>
   );
 }

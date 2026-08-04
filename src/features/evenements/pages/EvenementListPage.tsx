@@ -1,162 +1,114 @@
-// src/features/evenements/pages/EvenementListePage.tsx
-
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import Pagination from "@/components/ui/Pagination";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 import { useDeleteEvenement } from "../hooks/useDeleteEvenement";
 import { useEvenements } from "../hooks/useEvenements";
 
+import EvenementToolbar from "../components/EvenementToolbar";
+import EvenementTable from "../components/EvenementTable";
+
 export default function EvenementListPage() {
-  const [page, setPage] = useState(1);
+  const router = useRouter();
+
   const [search, setSearch] = useState("");
 
-  const { data, isLoading, isError } = useEvenements(
+  const [page, setPage] = useState(1);
+
+  const {
+    data,
+    isLoading,
+    isError,
+  } = useEvenements(
     page,
     search
   );
 
-  const deleteMutation = useDeleteEvenement();
-
-  if (isLoading) {
-    return <div>Chargement des événements...</div>;
-  }
-
-  if (isError) {
-    return (
-      <div className="text-destructive">
-        Impossible de charger les événements.
-      </div>
-    );
-  }
-
-  if (!data) {
-    return (
-      <div className="text-muted-foreground">
-        Aucun événement trouvé.
-      </div>
-    );
-  }
-
-  const evenements = data.results;
+  const deleteMutation =
+    useDeleteEvenement();
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Événements de carrière</CardTitle>
+    <div className="space-y-6">
 
-        <Button
-            nativeButton={false}
-            render={<Link href="/evenements/nouveau" />}
-        >
-            Nouvel événement
-        </Button>
-      </CardHeader>
+      <div>
 
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Agent</TableHead>
-              <TableHead>Événement</TableHead>
-              <TableHead>Date d'effet</TableHead>
-              <TableHead className="text-right">
-                Actions
-              </TableHead>
-            </TableRow>
-          </TableHeader>
+        <h1 className="text-2xl font-bold">
+          Événements de carrière
+        </h1>
 
-          <TableBody>
-            {evenements.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={4}
-                  className="text-center text-muted-foreground"
-                >
-                  Aucun événement trouvé.
-                </TableCell>
-              </TableRow>
-            ) : (
-              evenements.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    {item.agent.prenom} {item.agent.nom}
-                  </TableCell>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Consultation et gestion des événements de carrière
+        </p>
 
-                  <TableCell>
-                    {item.type_evenement.libelle}
-                  </TableCell>
+      </div>
 
-                  <TableCell>
-                    {item.date_effet}
-                  </TableCell>
+      <EvenementToolbar
+        search={search}
+        onSearchChange={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+        onAdd={() =>
+          router.push(
+            "/evenements/nouveau"
+          )
+        }
+        onFilters={() => {
+          console.log("Filtres");
+        }}
+      />
 
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                          nativeButton={false}
-                          variant="outline"
-                          size="sm"
-                          render={
-                              <Link href={`/rh/evenements/${item.id}`} />
-                          }
-                      >
-                          Consulter
-                      </Button>
+      {isLoading && (
+        <p className="text-sm text-muted-foreground">
+          Chargement des événements...
+        </p>
+      )}
 
-                      <Button
-                          nativeButton={false}
-                          size="sm"
-                          render={
-                              <Link href={`/evenements/${item.id}/modifier`} />
-                          }
-                      >
-                          Modifier
-                      </Button>
+      {isError && (
+        <p className="text-sm text-destructive">
+          Impossible de charger les événements.
+        </p>
+      )}
 
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        onClick={() =>
-                          deleteMutation.mutate(item.id)
-                        }
-                        disabled={deleteMutation.isPending}
-                      >
-                        Supprimer
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+      {data && (
+        <>
+          <div className="rounded-xl border bg-card px-6 py-4">
 
-        <Pagination
-          page={page}
-          total={data.count}
-          pageSize={10}
-          onPageChange={setPage}
-        />
-      </CardContent>
-    </Card>
+            <p className="text-sm text-muted-foreground">
+
+              {data.count}
+
+              {" événement"}
+
+              {data.count > 1
+                ? "s"
+                : ""}
+
+            </p>
+
+          </div>
+
+          <EvenementTable
+            evenements={data.results}
+            loading={isLoading}
+            onDelete={(id) =>
+              deleteMutation.mutate(id)
+            }
+          />
+
+          <Pagination
+            page={page}
+            total={data.count}
+            pageSize={30}
+            onPageChange={setPage}
+          />
+
+        </>
+      )}
+
+    </div>
   );
 }

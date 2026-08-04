@@ -16,6 +16,7 @@ import AgentOverview from "@/features/agents/components/AgentOverview";
 import AgentConges from "@/features/agents/components/AgentConges";
 import AgentAbsences from "@/features/agents/components/AgentAbsences";
 import AgentDocuments from "@/features/agents/components/AgentDocuments";
+import AgentDossierMedical from "@/features/agents/components/AgentDossierMedical";
 
 export default function AgentDetailPage() {
   const [activeSection, setActiveSection] =
@@ -27,6 +28,11 @@ export default function AgentDetailPage() {
   const agentId = Number(params.id);
 
   const { data, isLoading, isError } = useAgentCV(agentId);
+
+  // ===== DEBUG =====
+  if (data) {
+    console.log("Photo API :", data.agent.photo);
+  }
 
   return (
       <div className="space-y-6">
@@ -55,8 +61,18 @@ export default function AgentDetailPage() {
             {/* Identité */}
             <Card className="p-6">
               <div className="flex items-start gap-5">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-muted">
-                  <UserRound className="h-8 w-8" />
+                <div className="shrink-0">
+                    {data.agent.photo ? (
+                        <img
+                        src={data.agent.photo}
+                        alt={`${data.agent.prenom} ${data.agent.nom}`}
+                        className="h-24 w-24 rounded-full border object-cover"
+                        />
+                    ) : (
+                        <div className="h-24 w-24 rounded-full border-2 border-slate-200 object-cover shadow-sm">
+                        <UserRound className="h-10 w-10" />
+                        </div>
+                    )}
                 </div>
 
                 <Button
@@ -322,6 +338,10 @@ export default function AgentDetailPage() {
                 <AgentDocuments agentId={agentId} />
             )}
 
+            {activeSection === "medical" && (
+                <AgentDossierMedical agentId={agentId} />
+            )}
+
             {activeSection === "conges" && (
                 <AgentConges agentId={agentId} />
             )}
@@ -334,6 +354,7 @@ export default function AgentDetailPage() {
             {activeSection !== "general" &&
                 activeSection !== "carriere" &&
                 activeSection !== "documents" &&
+                activeSection !== "medical" &&
                 activeSection !== "conges" &&
                 activeSection !== "absences" && (
                     <Card className="p-10">

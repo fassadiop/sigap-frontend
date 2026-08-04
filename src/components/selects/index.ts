@@ -3,6 +3,7 @@
 export { default as BaseSelect } from "./BaseSelect";
 
 export { default as AgentSelect } from "./AgentSelect";
+export { default as AgentAutocomplete } from "./AgentAutocomplete";
 
 export { default as CorpsSelect } from "./CorpsSelect";
 export { default as GradeSelect } from "./GradeSelect";

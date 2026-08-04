@@ -1,3 +1,5 @@
+// src/services/agent.services.ts
+
 import { api } from "./api";
 
 export interface Agent {
@@ -47,6 +49,8 @@ export interface CreateAgentPayload {
   date_recrutement: string;
 
   nom_jeune_fille?: string;
+
+  photo?: File | null;
 }
 
 export type UpdateAgentPayload = Partial<CreateAgentPayload>;
@@ -104,11 +108,16 @@ export interface SituationAdministrative {
 
 export interface EvenementCarriereCV {
   id: number;
-  type_evenement: string;
-  statut: string;
-  position_administrative: string;
+
+  type_evenement: ReferentielSimple;
+
+  statut: ReferentielSimple | null;
+
+  position_administrative: ReferentielSimple | null;
+
   date_effet: string;
   date_fin: string | null;
+
   reference_acte: string;
   objet: string;
   description: string;
@@ -322,14 +331,84 @@ export interface AgentDocumentsResponse {
   documents_administratifs: DocumentAdministratifAgent[];
 }
 
+export interface EtatMedical {
+  statut:
+    | "NORMAL"
+    | "RESTRICTION_ACTIVE"
+    | "INAPTITUDE_ACTIVE";
+
+  evenement: EvenementCarriereCV | null;
+}
+
+export interface ResumeMedical {
+  nombre_evenements: number;
+  nombre_documents: number;
+
+  dernier_conge_maladie: EvenementCarriereCV | null;
+  derniere_restriction: EvenementCarriereCV | null;
+  derniere_inaptitude: EvenementCarriereCV | null;
+  dernier_accident: EvenementCarriereCV | null;
+
+  etat_medical: EtatMedical;
+}
+
+export interface HistoriqueMedical {
+  evenement: EvenementCarriereCV;
+  documents: DocumentAdministratifAgent[];
+}
+
+export interface DossierMedicalResponse {
+  agent: Agent;
+
+  resume: ResumeMedical;
+
+  historique: HistoriqueMedical[];
+}
+
 export function getAgentLabel(agent: Agent) {
-  return `${agent.matricule} - ${agent.prenom} ${agent.nom}`;
+  return `${agent.matricule || agent.numero_solde} - ${agent.prenom} ${agent.nom}`;
+}
+
+function buildAgentFormData(
+  payload: CreateAgentPayload | UpdateAgentPayload
+): FormData {
+  const formData = new FormData();
+
+  Object.entries(payload).forEach(([key, value]) => {
+    if (
+      value === undefined ||
+      value === null ||
+      value === ""
+    ) {
+      return;
+    }
+
+    if (key === "photo") {
+      if (value instanceof File) {
+        formData.append("photo", value);
+      }
+      return;
+    }
+
+    formData.append(key, String(value));
+  });
+
+  // ===== DEBUG =====
+  console.log("=== FormData ===");
+  for (const [key, value] of formData.entries()) {
+    console.log(key, value, value instanceof File);
+  }
+  console.log("================");
+  // =================
+
+  return formData;
 }
 
 export const AgentService = {
   async getAgents(
     search = "",
-    page = 1
+    page = 1,
+    pageSize?: number
   ): Promise<AgentListResponse> {
     const { data } =
       await api.get<AgentListResponse>(
@@ -338,20 +417,10 @@ export const AgentService = {
           params: {
             search: search || undefined,
             page,
+            page_size: pageSize,
           },
         }
       );
-
-    return data;
-  },
-
-  async createAgent(
-    payload: CreateAgentPayload
-  ): Promise<Agent> {
-    const { data } = await api.post<Agent>(
-      "/rh/agents/",
-      payload
-    );
 
     return data;
   },
@@ -370,16 +439,31 @@ export const AgentService = {
     };
   },
 
-  async updateAgent(
-      agentId: number,
-      payload: UpdateAgentPayload
-    ): Promise<Agent> {
-      const { data } = await api.patch<Agent>(
-        `/rh/agents/${agentId}/`,
-        payload
-      );
+  async createAgent(
+    payload: CreateAgentPayload
+  ): Promise<Agent> {
+    const formData = buildAgentFormData(payload);
 
-      return data;
+    const { data } = await api.post<Agent>(
+      "/rh/agents/",
+      formData
+    );
+
+    return data;
+  },
+
+  async updateAgent(
+    agentId: number,
+    payload: UpdateAgentPayload
+  ): Promise<Agent> {
+    const formData = buildAgentFormData(payload);
+
+    const { data } = await api.patch<Agent>(
+      `/rh/agents/${agentId}/`,
+      formData
+    );
+
+    return data;
   },
 
   async getCV(agentId: number): Promise<AgentCV> {
@@ -416,6 +500,32 @@ export const AgentService = {
     const { data } = await api.get<AgentDocumentsResponse>(
         `/rh/documents-agent/${agentId}/`
     );
+
+    return data;
+  },
+
+  async searchAgents(
+    search: string
+  ): Promise<Agent[]> {
+    const { data } = await api.get<AgentListResponse>(
+      "/rh/agents/",
+      {
+        params: {
+          search,
+        },
+      }
+    );
+
+    return data.results;
+  },
+
+  async getDossierMedical(
+    agentId: number
+  ): Promise<DossierMedicalResponse> {
+    const { data } =
+      await api.get<DossierMedicalResponse>(
+        `/rh/agents/${agentId}/dossier-medical/`
+      );
 
     return data;
   },

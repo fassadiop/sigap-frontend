@@ -1,3 +1,5 @@
+// src/services/referentiel.service.ts
+
 import { api } from "./api";
 import { TypeDocument } from "@/types/referentiel";
 

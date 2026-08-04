@@ -46,7 +46,10 @@ export default function ModifierAgentPage() {
         </div>
 
         <AgentForm
-          defaultValues={agent}
+          defaultValues={{
+            ...agent,
+            photo: null,
+          }}
           submitLabel="Enregistrer les modifications"
           isSubmitting={updateAgent.isPending}
           onSubmit={async (values) => {

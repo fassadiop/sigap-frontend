@@ -1,3 +1,5 @@
+// src/hooks/useStructure.ts
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import structureService from "@/services/structure.service";

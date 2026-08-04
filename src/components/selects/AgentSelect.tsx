@@ -21,8 +21,9 @@ export default function AgentSelect({
   disabled = false,
   onChange,
 }: AgentSelectProps) {
-  const { data, isLoading } = useAgents();
-
+  const { data, isLoading } =
+  useAgents("", 1, 1000);
+  
   const options =
     data?.results.map((agent) => ({
       value: agent.id,

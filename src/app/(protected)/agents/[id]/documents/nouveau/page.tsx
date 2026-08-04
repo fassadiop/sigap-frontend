@@ -5,11 +5,11 @@ import { useParams, useRouter } from "next/navigation";
 
 import { ArrowLeft, FileText } from "lucide-react";
 
-import DocumentForm from "@/features/documents/components/DocumentForm";
+import DocumentAgentForm from "@/features/documents/components/DocumentAgentForm";
 
 import { useCreateDocument } from "@/features/documents/hooks/useCreateDocument";
 
-import type { DocumentFormValues } from "@/features/documents/schemas/document.schema";
+import type { DocumentAgentFormValues } from "@/features/documents/schemas/document.schema";
 
 import { Button } from "@/components/ui/Button";
 import {
@@ -30,7 +30,7 @@ export default function NouveauDocumentPage() {
   const createDocument = useCreateDocument();
 
   async function handleSubmit(
-    values: DocumentFormValues
+    values: DocumentAgentFormValues
   ) {
     const formData = new FormData();
 
@@ -153,7 +153,7 @@ export default function NouveauDocumentPage() {
 
           <CardContent>
 
-            <DocumentForm
+            <DocumentAgentForm
               onSubmit={handleSubmit}
               isSubmitting={
                 createDocument.isPending

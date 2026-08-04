@@ -10,6 +10,7 @@ import {
   Award,
   GraduationCap,
   ClipboardCheck,
+  BriefcaseMedical,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ export type AgentDossierSection =
   | "general"
   | "carriere"
   | "documents"
+  | "medical"
   | "conges"
   | "absences"
   | "sanctions"
@@ -45,6 +47,11 @@ const sections = [
     id: "documents",
     label: "Documents",
     icon: FolderOpen,
+  },
+  {
+    id: "medical",
+    label: "Dossier médical",
+    icon: BriefcaseMedical,
   },
   {
     id: "conges",

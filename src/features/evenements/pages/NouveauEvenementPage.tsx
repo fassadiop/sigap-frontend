@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -10,11 +10,16 @@ import InformationsGeneralesFields from "@/components/forms/InformationsGenerale
 import ActeAdministratifFields from "@/components/forms/ActeAdministratifFields";
 
 import TypeEvenementSelect from "@/components/selects/TypeEvenementSelect";
+
 import TypeEvenementRenderer from "@/features/evenements/components/TypeEvenementRenderer";
 import EvenementSuccessDialog from "@/features/evenements/components/EvenementSuccessDialog";
 
-import { useTypeEvenements } from "@/features/referentiels/hooks/useTypeEvenements";
 import { useCreateEvenement } from "@/features/evenements/hooks/useCreateEvenement";
+import { useTypeEvenements } from "@/features/referentiels/hooks/useTypeEvenements";
+
+import { Agent } from "@/services/agent.service";
+import { useAgentCV } from "@/features/agents/hooks/useAgentCV";
+import AgentContextCard from "@/features/agents/components/AgentContextCard";
 
 import {
   evenementSchema,
@@ -22,18 +27,32 @@ import {
 } from "@/schemas/evenement.schema";
 
 export default function NouveauEvenementPage() {
-  const [typeEvenementId, setTypeEvenementId] = useState<number | null>(null);
-  const [successOpen, setSuccessOpen] = useState(false);
-  const [createdEvenementId, setCreatedEvenementId] = useState<number | null>(
-    null
-  );
+  const [typeEvenementId, setTypeEvenementId] =
+    useState<number | null>(null);
+
+  /**
+   * Agent actuellement sélectionné.
+   */
+  const [selectedAgent, setSelectedAgent] =
+    useState<Agent | null>(null);
+
+  const {
+    data: agentCV,
+    isLoading: isLoadingCV,
+  } = useAgentCV(selectedAgent?.id ?? 0);
+
+  const [successOpen, setSuccessOpen] =
+    useState(false);
+
+  const [createdEvenementId, setCreatedEvenementId] =
+    useState<number | null>(null);
 
   const form = useForm<EvenementFormData>({
     resolver: zodResolver(evenementSchema),
+    shouldUnregister: true,
     defaultValues: {
       agent: 0,
       type_evenement: 0,
-      statut: 0,
       position_administrative: null,
       date_effet: "",
       date_fin: null,
@@ -44,21 +63,44 @@ export default function NouveauEvenementPage() {
     },
   });
 
-  const { data: typesEvenements = [] } = useTypeEvenements();
+  const { data: typesEvenements = [] } =
+    useTypeEvenements();
 
-  const createEvenement = useCreateEvenement();
+  const createEvenement =
+    useCreateEvenement();
 
-  const typeEvenement = typesEvenements.find(
-    (item) => item.id === typeEvenementId
-  );
+  /**
+   * Synchronise le TypeEvenementSelect
+   * avec le formulaire.
+   */
+  useEffect(() => {
+    if (typeEvenementId === null) return;
 
-  async function onSubmit(data: EvenementFormData) {
-    const evenement = await createEvenement.mutateAsync(data);
+    form.setValue(
+      "type_evenement",
+      typeEvenementId,
+      {
+        shouldDirty: true,
+        shouldValidate: true,
+      }
+    );
+  }, [typeEvenementId, form]);
+
+  const typeEvenement =
+    typesEvenements.find(
+      (item) => item.id === typeEvenementId
+    );
+
+  async function onSubmit(
+    data: EvenementFormData
+  ) {
+    console.log("Valeurs du formulaire :", form.getValues());
+    const evenement =
+      await createEvenement.mutateAsync(data);
 
     setCreatedEvenementId(evenement.id);
     setSuccessOpen(true);
   }
-  console.log("type_absence =", form.watch("absence.type_absence"));
 
   return (
     <>
@@ -69,7 +111,8 @@ export default function NouveauEvenementPage() {
           </h1>
 
           <p className="text-sm text-muted-foreground">
-            Créez un nouvel événement de carrière pour un agent.
+            Créez un nouvel événement de carrière
+            pour un agent.
           </p>
         </div>
 
@@ -85,9 +128,20 @@ export default function NouveauEvenementPage() {
           onSubmit={onSubmit}
           isSubmitting={createEvenement.isPending}
           informationsGenerales={
-            <InformationsGeneralesFields
-              control={form.control}
-            />
+            <>
+              <InformationsGeneralesFields
+                control={form.control}
+                selectedAgent={selectedAgent}
+                onSelectedAgentChange={
+                  setSelectedAgent
+                }
+              />
+
+              <AgentContextCard
+                cv={agentCV ?? null}
+                loading={isLoadingCV}
+              />
+            </>
           }
           acteAdministratif={
             <ActeAdministratifFields

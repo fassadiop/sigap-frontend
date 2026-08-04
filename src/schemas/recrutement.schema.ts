@@ -11,11 +11,7 @@ export const RecrutementSchema = z.object({
 
   structure: z.number().int().positive(),
 
-  unite_organisationnelle: z.number().int().positive(),
-
-  poste: z.number().int().positive().optional(),
-
-  type_recrutement: z.number().int().positive(),
+  date_recrutement: z.string().min(1),
 });
 
 export type RecrutementFormData = z.infer<

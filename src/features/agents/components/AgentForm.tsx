@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/Button";
@@ -41,6 +41,7 @@ export default function AgentForm({
 
   const {
     register,
+    control,
     handleSubmit,
     formState: {
       errors,
@@ -91,6 +92,35 @@ export default function AgentForm({
         <h2 className="text-lg font-semibold">
           Identification
         </h2>
+
+        <div>
+          <h2 className="text-lg font-semibold">
+            Photo
+          </h2>
+
+          <div className="mt-4">
+            <FormField
+              label="Photo de l'agent"
+              error={errors.photo?.message}
+            >
+              <Controller
+                name="photo"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      field.onChange(
+                        e.target.files?.[0] ?? null
+                      );
+                    }}
+                  />
+                )}
+              />
+            </FormField>
+          </div>
+        </div>
 
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <FormField

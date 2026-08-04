@@ -2,15 +2,25 @@ import { useQuery } from "@tanstack/react-query";
 import { AgentService } from "@/services/agent.service";
 
 export function useAgents(
-  search?: string,
-  page = 1
+  search = "",
+  page = 1,
+  pageSize?: number
 ) {
   return useQuery({
-    queryKey: ["agents", { search, page }],
+    queryKey: [
+      "agents",
+      {
+        search,
+        page,
+        pageSize,
+      },
+    ],
+
     queryFn: () =>
       AgentService.getAgents(
         search,
-        page
+        page,
+        pageSize
       ),
   });
 }

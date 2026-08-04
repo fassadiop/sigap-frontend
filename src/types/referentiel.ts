@@ -61,6 +61,40 @@ export interface EchelonCreate {
 
 export interface EchelonUpdate extends Partial<EchelonCreate> {}
 
+export interface StructureParent {
+  id: number;
+  code: string;
+  sigle: string;
+  nom: string;
+}
+
+export interface UniteParent {
+  id: number;
+  code: string;
+  sigle: string;
+  nom: string;
+}
+
+export interface Hierarchie {
+  id: number;
+  code: string;
+  libelle: string;
+  abreviation: string;
+  actif: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface HierarchieCreate {
+  code: string;
+  libelle: string;
+  abreviation: string;
+  ordre: number;
+}
+
+export interface HierarchieUpdate
+  extends Partial<HierarchieCreate> {}
+
 export interface TypeStructure {
   id: number;
   code: string;
@@ -71,9 +105,20 @@ export interface TypeStructure {
   updated_at: string;
 }
 
+export interface TypeStructureCreate {
+  code: string;
+  libelle: string;
+  description?: string;
+  actif?: boolean;
+}
+
+export interface TypeStructureUpdate
+  extends Partial<TypeStructureCreate> {}
+
 export interface Structure {
   id: number;
   type_structure: TypeStructure;
+  parent: StructureParent | null;
   code: string;
   nom: string;
   sigle: string;
@@ -89,14 +134,20 @@ export interface Structure {
 
 export interface StructureCreate {
   type_structure: number;
+  parent?: number | null;
+
   code: string;
   nom: string;
   sigle: string;
-  telephone: string;
-  email: string;
-  adresse: string;
-  site_web: string;
+
+  telephone?: string;
+  email?: string;
+  adresse?: string;
+  site_web?: string;
+
   date_creation?: string | null;
+
+  actif?: boolean;
 }
 
 
@@ -115,15 +166,20 @@ export interface TypeUniteOrganisationnelle {
   updated_at: string;
 }
 
+export interface TypeUniteOrganisationnelleCreate {
+  code: string;
+  libelle: string;
+  description: string;
+  actif: boolean;
+}
+
+export interface TypeUniteOrganisationnelleUpdate
+  extends Partial<TypeUniteOrganisationnelleCreate> {}
+
 export interface Unite {
   id: number;
   structure: Structure;
-  parent: {
-    id: number;
-    code: string;
-    sigle: string;
-    nom: string;
-  } | null;
+  parent: UniteParent | null;
   type_unite: TypeUniteOrganisationnelle;
   code: string;
   sigle: string;
@@ -144,6 +200,7 @@ export interface UniteCreate {
   nom: string;
   ordre: number;
   responsable?: number | null;
+  actif?: boolean;
 }
 
 export interface UniteUpdate
@@ -156,7 +213,7 @@ export interface Poste {
   code: string;
   libelle: string;
   description: string;
-  hierarchie_minimale: unknown;
+  hierarchie_minimale: Hierarchie | null;
   est_responsable: boolean;
   est_budgetise: boolean;
   actif: boolean;
@@ -173,6 +230,7 @@ export interface PosteCreate {
   hierarchie_minimale?: number | null;
   est_responsable: boolean;
   est_budgetise: boolean;
+  actif?: boolean;
 }
 
 export interface PosteUpdate

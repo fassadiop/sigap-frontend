@@ -7,77 +7,78 @@ import {
   Path,
 } from "react-hook-form";
 
-import {
-  AgentSelect,
-} from "@/components/selects";
+import { AgentAutocomplete } from "@/components/selects";
+import { Agent } from "@/services/agent.service";
+import FormField from "./FormField";
+import DateField from "./DateField";
 
-import TypeEvenementSelect from "@/components/selects/TypeEvenementSelect";
-import StatutSelect from "@/components/selects/StatutSelect";
-import PositionAdministrativeSelect from "@/components/selects/PositionAdministrativeSelect";
-
-interface InformationsGeneralesFieldsProps<T extends FieldValues> {
+interface InformationsGeneralesFieldsProps<
+  T extends FieldValues
+> {
   control: Control<T>;
+
+  selectedAgent: Agent | null;
+
+  onSelectedAgentChange: (
+    agent: Agent | null
+  ) => void;
 }
 
 export default function InformationsGeneralesFields<
   T extends FieldValues
 >({
   control,
+  selectedAgent,
+  onSelectedAgentChange,
 }: InformationsGeneralesFieldsProps<T>) {
   return (
     <>
       <Controller
         name={"agent" as Path<T>}
         control={control}
-        render={({ field }) => (
-          <AgentSelect
-            value={field.value as number | null}
-            onChange={field.onChange}
-          />
-        )}
-      />
-
-      <Controller
-        name={"type_evenement" as Path<T>}
-        control={control}
-        render={({ field }) => (
-          <TypeEvenementSelect
-            value={field.value as number | null}
-            onChange={field.onChange}
-          />
-        )}
-      />
-
-      <Controller
-        name={"statut" as Path<T>}
-        control={control}
-        render={({ field }) => (
-          <StatutSelect
-            value={field.value as number | null}
-            onChange={field.onChange}
-          />
-        )}
-      />
-
-      <Controller
-        name={"position_administrative" as Path<T>}
-        control={control}
-        render={({ field }) => (
-          <PositionAdministrativeSelect
-            value={field.value as number | null}
-            onChange={field.onChange}
-          />
+        render={({ field, fieldState }) => (
+          <FormField
+            label="Agent"
+            required
+            error={fieldState.error?.message}
+          >
+            <AgentAutocomplete
+              value={field.value as number | null}
+              selectedAgent={selectedAgent}
+              onChange={(agent) => {
+                onSelectedAgentChange(agent);
+                field.onChange(agent?.id ?? null);
+              }}
+            />
+          </FormField>
         )}
       />
 
       <Controller
         name={"date_effet" as Path<T>}
         control={control}
-        render={({ field }) => (
-          <input
-            type="date"
-            className="w-full rounded-md border px-3 py-2"
+        render={({ field, fieldState }) => (
+          <DateField
+            id="date_effet"
+            label="Date d'effet"
+            required
+            error={fieldState.error?.message}
             {...field}
+            value={field.value ?? ""}
+          />
+        )}
+      />
+
+      <Controller
+        name={"date_fin" as Path<T>}
+        control={control}
+        render={({ field, fieldState }) => (
+          <DateField
+            id="date_fin"
+            label="Date de fin"
+            error={fieldState.error?.message}
+            {...field}
+            value={field.value ?? ""}
           />
         )}
       />
